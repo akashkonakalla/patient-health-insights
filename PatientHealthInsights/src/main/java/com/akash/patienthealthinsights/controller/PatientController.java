@@ -2,7 +2,6 @@ package com.akash.patienthealthinsights.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -25,8 +24,11 @@ import jakarta.validation.Valid;
 @CrossOrigin(origins = "http://localhost:5173")
 public class PatientController {
 
-	@Autowired
-	private PatientService patientService;
+	private final PatientService patientService;
+
+	public PatientController(PatientService patientService) {
+		this.patientService = patientService;
+	}
 
 	@GetMapping
 	public List<Patient> getAllPatients() {
