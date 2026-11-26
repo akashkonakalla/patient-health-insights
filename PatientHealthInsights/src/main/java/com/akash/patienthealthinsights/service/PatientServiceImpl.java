@@ -29,7 +29,7 @@ public class PatientServiceImpl implements PatientService {
 
 	@Override
 	public Patient getPatientById(Integer id) {
-		return patientRepository.findById(id).orElseThrow(() -> new RuntimeException("Patient not found: " + id));
+		return patientRepository.findById(id).orElseThrow(() -> new PatientNotFoundException(id));
 	}
 
 	@Override
