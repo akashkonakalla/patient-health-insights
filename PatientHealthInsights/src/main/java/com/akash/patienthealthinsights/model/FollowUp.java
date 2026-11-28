@@ -17,6 +17,7 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -35,6 +36,7 @@ public class FollowUp {
 	private LocalDate scheduledDate;
 
 	@NotBlank(message = "Follow-up purpose is required")
+	@Size(max = 255, message = "Purpose cannot exceed 255 characters")
 	@Column(nullable = false, length = 255)
 	private String purpose;
 
