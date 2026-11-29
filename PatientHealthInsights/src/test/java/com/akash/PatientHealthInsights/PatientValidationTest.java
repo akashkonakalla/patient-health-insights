@@ -12,6 +12,18 @@ import jakarta.validation.Validation;
 class PatientValidationTest {
 
 	@Test
+	void patientAgeIsRequiredAndMustBeWithinInclusiveBounds() {
+		try (var factory = Validation.buildDefaultValidatorFactory()) {
+			var validator = factory.getValidator();
+			assertEquals(1, validator.validateValue(Patient.class, "age", null).size());
+			assertEquals(1, validator.validateValue(Patient.class, "age", 0).size());
+			assertEquals(0, validator.validateValue(Patient.class, "age", 1).size());
+			assertEquals(0, validator.validateValue(Patient.class, "age", 150).size());
+			assertEquals(1, validator.validateValue(Patient.class, "age", 151).size());
+		}
+	}
+
+	@Test
 	void followUpRequiresPositivePatientId() {
 		try (var factory = Validation.buildDefaultValidatorFactory()) {
 			var validator = factory.getValidator();
