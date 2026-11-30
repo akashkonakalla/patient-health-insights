@@ -1,8 +1,10 @@
 package com.akash.PatientHealthInsights;
 
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -20,6 +22,18 @@ class PatientControllerTest {
 	private final PatientRepository repository = mock(PatientRepository.class);
 	private final MockMvc mvc = MockMvcBuilders
 			.standaloneSetup(new PatientController(new PatientServiceImpl(repository))).build();
+
+	@Test
+	void invalidRequestsAreRejectedBeforeRepositoryAccess() throws Exception {
+		String invalid = """
+				{"name":" ","age":0,"disease":""}
+				""";
+		mvc.perform(post("/api/patients").contentType(MediaType.APPLICATION_JSON).content(invalid))
+				.andExpect(status().isBadRequest());
+		mvc.perform(put("/api/patients/42").contentType(MediaType.APPLICATION_JSON).content(invalid))
+				.andExpect(status().isBadRequest());
+		verifyNoInteractions(repository);
+	}
 
 	@Test
 	void missingPatientReturnsNotFoundForReadUpdateAndDelete() throws Exception {
