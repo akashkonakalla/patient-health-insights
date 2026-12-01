@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,6 +17,7 @@ import lombok.Setter;
 public class CreateFollowUpRequest {
 
 	@NotNull(message = "Patient ID is required")
+	@Positive(message = "Patient ID must be positive")
 	private Integer patientId;
 
 	@NotNull(message = "Scheduled date is required")

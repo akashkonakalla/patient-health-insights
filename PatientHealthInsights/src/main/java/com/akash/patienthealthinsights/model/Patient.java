@@ -1,6 +1,5 @@
 package com.akash.patienthealthinsights.model;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
@@ -14,6 +13,7 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -28,6 +28,7 @@ public class Patient {
 	private Integer id;
 
 	@NotBlank(message = "Patient name is required")
+	@Size(max = 255, message = "Patient name cannot exceed 255 characters")
 	@Column(nullable = false)
 	private String name;
 
@@ -38,6 +39,7 @@ public class Patient {
 	private Integer age;
 
 	@NotBlank(message = "Disease or condition is required")
+	@Size(max = 255, message = "Disease or condition cannot exceed 255 characters")
 	@Column(nullable = false)
 	private String disease;
 
