@@ -33,9 +33,8 @@ The project separates the frontend interface from the Spring Boot backend. The b
 
 ### Prerequisites
 
-- Java Development Kit
-- Node.js and npm
-- MySQL Server
+- JDK 25
+- MySQL Server for running the backend
 - Git
 
 ### Clone the repository
@@ -51,13 +50,39 @@ Create a MySQL database named `patient_health_insights`, then configure the data
 
 ### Run the application
 
-Start the Spring Boot backend using the project wrapper if available, or from your IDE. Install frontend dependencies with `npm install` in the frontend directory and start the React development server using the script defined in its `package.json`.
+From the repository root, run the following commands in PowerShell. The tests use an in-memory H2 database and can run before MySQL is configured.
 
-> Exact run commands can vary with the project structure and local configuration.
+```powershell
+cd PatientHealthInsights
+.\mvnw.cmd clean test
+.\mvnw.cmd spring-boot:run
+```
+
+On macOS or Linux, use `./mvnw` in place of `.\mvnw.cmd`.
 
 ## API Documentation
 
-When the backend is running, use the configured Swagger UI endpoint to inspect and test the available REST API operations.
+Open [Swagger UI](http://localhost:8888/swagger-ui/index.html) after starting the backend.
+
+| Method | Path | Success |
+|---|---|---|
+| GET | `/api/patients` | 200 with all patients |
+| GET | `/api/patients/{id}` | 200 with one patient |
+| POST | `/api/patients` | 201 with the created patient |
+| PUT | `/api/patients/{id}` | 200 with the updated patient |
+| DELETE | `/api/patients/{id}` | 204 with no body |
+
+Use this JSON format for POST and PUT requests.
+
+```json
+{
+  "name": "Example Patient",
+  "age": 32,
+  "disease": "Example condition"
+}
+```
+
+Both text fields must contain non-whitespace characters and have a maximum length of 255. Age must be between 1 and 150 inclusive. Invalid request bodies return HTTP 400. GET, PUT and DELETE requests for a missing patient ID return HTTP 404.
 
 ## Engineering Focus
 
