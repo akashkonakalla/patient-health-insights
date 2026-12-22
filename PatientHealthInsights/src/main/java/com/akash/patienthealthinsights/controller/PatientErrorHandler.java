@@ -6,6 +6,7 @@ import java.util.TreeMap;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -15,6 +16,12 @@ import com.akash.patienthealthinsights.service.PatientNotFoundException;
 
 @RestControllerAdvice(assignableTypes = PatientController.class)
 public class PatientErrorHandler {
+
+	@ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+	public ProblemDetail unsupportedContentType() {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.UNSUPPORTED_MEDIA_TYPE,
+				"Send the patient request body as application/json.");
+	}
 
 	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
 	public ProblemDetail invalidPatientId() {

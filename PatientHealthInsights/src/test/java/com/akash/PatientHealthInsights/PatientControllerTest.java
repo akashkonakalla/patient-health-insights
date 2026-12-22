@@ -49,6 +49,15 @@ class PatientControllerTest {
 	}
 
 	@Test
+	void unsupportedContentTypeExplainsHowToSendPatientData() throws Exception {
+		mvc.perform(post("/api/patients").contentType(MediaType.TEXT_PLAIN).content("example"))
+				.andExpect(status().isUnsupportedMediaType())
+				.andExpect(jsonPath("$.status").value(415))
+				.andExpect(jsonPath("$.detail").value("Send the patient request body as application/json."));
+		verifyNoInteractions(repository);
+	}
+
+	@Test
 	void unreadablePatientBodyReturnsAGenericMessage() throws Exception {
 		mvc.perform(post("/api/patients").contentType(MediaType.APPLICATION_JSON)
 				.content("{\"age\":\"invalid-value\"}"))
