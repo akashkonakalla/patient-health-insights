@@ -38,10 +38,12 @@ class PatientControllerTest {
 			return saved;
 		});
 		mvc.perform(post("/api/patients?source=test")
+				.header("Origin", "http://localhost:5173")
 				.contentType(MediaType.APPLICATION_JSON).content("""
 				{"name":"Example","age":32,"disease":"Example condition"}
 				"""))
 				.andExpect(status().isCreated())
+				.andExpect(header().string("Access-Control-Expose-Headers", "Location"))
 				.andExpect(header().string("Location", "http://localhost/api/patients/17"))
 				.andExpect(jsonPath("$.id").value(17));
 	}
