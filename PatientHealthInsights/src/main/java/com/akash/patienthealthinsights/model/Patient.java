@@ -2,6 +2,8 @@ package com.akash.patienthealthinsights.model;
 
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -24,6 +26,7 @@ import lombok.Setter;
 public class Patient {
 
 	@Id
+	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;
 
@@ -44,6 +47,7 @@ public class Patient {
 	private String disease;
 
 	@Setter(lombok.AccessLevel.NONE)
+	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
 	@Column(nullable = false, updatable = false)
 	private LocalDateTime registrationDate;
 
