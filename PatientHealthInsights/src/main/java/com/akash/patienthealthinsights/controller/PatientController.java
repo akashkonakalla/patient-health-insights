@@ -3,6 +3,7 @@ package com.akash.patienthealthinsights.controller;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.akash.patienthealthinsights.model.Patient;
 import com.akash.patienthealthinsights.service.PatientService;
@@ -41,9 +43,11 @@ public class PatientController {
 	}
 
 	@PostMapping
-	@ResponseStatus(HttpStatus.CREATED)
-	public Patient addPatient(@Valid @RequestBody Patient patient) {
-		return patientService.addPatient(patient);
+	public ResponseEntity<Patient> addPatient(@Valid @RequestBody Patient patient) {
+		Patient saved = patientService.addPatient(patient);
+		var location = ServletUriComponentsBuilder.fromCurrentRequestUri()
+				.path("/{id}").buildAndExpand(saved.getId()).toUri();
+		return ResponseEntity.created(location).body(saved);
 	}
 
 	@PutMapping("/{id}")
