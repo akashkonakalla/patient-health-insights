@@ -3,6 +3,7 @@ package com.akash.patienthealthinsights.service;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.akash.patienthealthinsights.model.Patient;
 import com.akash.patienthealthinsights.repository.PatientRepository;
@@ -33,6 +34,7 @@ public class PatientServiceImpl implements PatientService {
 	}
 
 	@Override
+	@Transactional
 	public Patient updatePatient(Integer id, Patient patient) {
 
 		Patient existing = getPatientById(id);
@@ -45,6 +47,7 @@ public class PatientServiceImpl implements PatientService {
 	}
 
 	@Override
+	@Transactional
 	public void deletePatient(Integer id) {
 
 		Patient existing = getPatientById(id);
