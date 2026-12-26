@@ -5,12 +5,18 @@ import java.util.TreeMap;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice(assignableTypes = PatientController.class)
 public class PatientErrorHandler {
+
+	@ExceptionHandler(HttpMessageNotReadableException.class)
+	public ProblemDetail unreadableRequest() {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Could not read the patient request body.");
+	}
 
 	@ExceptionHandler(MethodArgumentNotValidException.class)
 	public ProblemDetail invalidPatient(MethodArgumentNotValidException exception) {
