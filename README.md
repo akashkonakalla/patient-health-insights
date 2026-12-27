@@ -84,6 +84,22 @@ Use this JSON format for POST and PUT requests.
 
 Both text fields must contain non-whitespace characters and have a maximum length of 255. Age must be between 1 and 150 inclusive. Invalid request bodies return HTTP 400. GET, PUT and DELETE requests for a missing patient ID return HTTP 404.
 
+The server assigns `id` and `registrationDate` and ignores these fields in request bodies. A successful POST returns the saved patient and a `Location` header pointing to the new record, such as `http://localhost:8888/api/patients/17`.
+
+For a validation failure, read the `errors` object in the HTTP 400 response to display messages beside the affected fields. For example, sending an age of 0 with otherwise valid fields produces the following response excerpt.
+
+```json
+{
+  "status": 400,
+  "detail": "Patient validation failed.",
+  "errors": {
+    "age": "Age must be at least 1"
+  }
+}
+```
+
+An unreadable body, such as malformed JSON, returns a general `detail` message without field errors.
+
 ## Engineering Focus
 
 This project demonstrates practical backend development concepts including REST API design, CRUD operations, relational persistence, input validation, and exception handling, alongside a React-based user interface.
