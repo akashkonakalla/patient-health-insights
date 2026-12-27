@@ -47,6 +47,16 @@ class PatientControllerTest {
 	}
 
 	@Test
+	void unreadablePatientBodyReturnsAGenericMessage() throws Exception {
+		mvc.perform(post("/api/patients").contentType(MediaType.APPLICATION_JSON)
+				.content("{\"age\":\"invalid-value\"}"))
+				.andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.detail").value("Could not read the patient request body."))
+				.andExpect(jsonPath("$.status").value(400));
+		verifyNoInteractions(repository);
+	}
+
+	@Test
 	void invalidRequestsAreRejectedBeforeRepositoryAccess() throws Exception {
 		String invalid = """
 				{"name":" ","age":0,"disease":""}
