@@ -10,8 +10,15 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import com.akash.patienthealthinsights.service.PatientNotFoundException;
+
 @RestControllerAdvice(assignableTypes = PatientController.class)
 public class PatientErrorHandler {
+
+	@ExceptionHandler(PatientNotFoundException.class)
+	public ProblemDetail patientNotFound() {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, "Patient not found.");
+	}
 
 	@ExceptionHandler(HttpMessageNotReadableException.class)
 	public ProblemDetail unreadableRequest() {

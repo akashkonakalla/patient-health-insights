@@ -75,7 +75,10 @@ class PatientControllerTest {
 	@Test
 	void missingPatientReturnsNotFoundForReadUpdateAndDelete() throws Exception {
 		String path = "/api/patients/42";
-		mvc.perform(get(path)).andExpect(status().isNotFound());
+		mvc.perform(get(path))
+				.andExpect(status().isNotFound())
+				.andExpect(jsonPath("$.status").value(404))
+				.andExpect(jsonPath("$.detail").value("Patient not found."));
 		mvc.perform(put(path).contentType(MediaType.APPLICATION_JSON).content("""
 				{"name":"Example","age":32,"disease":"Example condition"}
 				""")).andExpect(status().isNotFound());
