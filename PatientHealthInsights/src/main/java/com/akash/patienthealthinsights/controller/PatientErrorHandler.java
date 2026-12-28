@@ -9,11 +9,17 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import com.akash.patienthealthinsights.service.PatientNotFoundException;
 
 @RestControllerAdvice(assignableTypes = PatientController.class)
 public class PatientErrorHandler {
+
+	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
+	public ProblemDetail invalidPatientId() {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Patient ID must be an integer.");
+	}
 
 	@ExceptionHandler(PatientNotFoundException.class)
 	public ProblemDetail patientNotFound() {

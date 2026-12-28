@@ -73,6 +73,15 @@ class PatientControllerTest {
 	}
 
 	@Test
+	void nonNumericPatientIdReturnsBadRequestBeforeLookup() throws Exception {
+		mvc.perform(get("/api/patients/abc"))
+				.andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.status").value(400))
+				.andExpect(jsonPath("$.detail").value("Patient ID must be an integer."));
+		verifyNoInteractions(repository);
+	}
+
+	@Test
 	void missingPatientReturnsNotFoundForReadUpdateAndDelete() throws Exception {
 		String path = "/api/patients/42";
 		mvc.perform(get(path))
