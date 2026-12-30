@@ -51,6 +51,14 @@ public class Patient {
 	@Column(nullable = false, updatable = false)
 	private LocalDateTime registrationDate;
 
+	public void setName(String name) {
+		this.name = name == null ? null : name.strip();
+	}
+
+	public void setDisease(String disease) {
+		this.disease = disease == null ? null : disease.strip();
+	}
+
 	@PrePersist
 	public void setRegistrationDate() {
 		if (registrationDate == null) {

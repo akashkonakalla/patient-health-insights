@@ -13,6 +13,20 @@ import tools.jackson.databind.json.JsonMapper;
 class PatientJsonTest {
 
 	@Test
+	void patientInputTrimsOnlySurroundingWhitespace() {
+		var mapper = JsonMapper.builder().build();
+		var patient = mapper.readValue("""
+				{"name":"  Alex  Lee  ","disease":"  Example condition "}
+				""", Patient.class);
+		assertEquals("Alex  Lee", patient.getName());
+		assertEquals("Example condition", patient.getDisease());
+
+		var missing = mapper.readValue("{\"name\":null,\"disease\":null}", Patient.class);
+		assertNull(missing.getName());
+		assertNull(missing.getDisease());
+	}
+
+	@Test
 	void serverManagedFieldsAreOutputOnly() {
 		var mapper = JsonMapper.builder().build();
 		var patient = mapper.readValue("""
