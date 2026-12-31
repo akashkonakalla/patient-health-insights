@@ -100,6 +100,25 @@ For a validation failure, read the `errors` object in the HTTP 400 response to d
 
 An unreadable body, such as malformed JSON, returns a general `detail` message without field errors.
 
+### Patient follow-ups
+
+Send a POST request to `/api/follow-ups` with an existing patient ID and a date of today or later. Replace the example ID and date as needed.
+
+```json
+{
+  "patientId": 17,
+  "scheduledDate": "2030-01-15",
+  "purpose": "Review results",
+  "notes": "Bring records"
+}
+```
+
+The purpose is required and can contain up to 255 characters. Notes are optional. A successful request returns HTTP 201 with the saved follow-up and a status of `PENDING`.
+
+Use `GET /api/patients/{id}/follow-ups` to retrieve all follow-ups for one patient in ascending order by scheduled date, then ID. An existing patient without follow-ups returns an empty array. Both endpoints return HTTP 404 for a missing patient.
+
+Deleting a patient with linked follow-ups returns HTTP 409 and preserves the records.
+
 ## Engineering Focus
 
 This project demonstrates practical backend development concepts including REST API design, CRUD operations, relational persistence, input validation, and exception handling, alongside a React-based user interface.

@@ -3,6 +3,7 @@ package com.akash.patienthealthinsights.controller;
 import java.util.Map;
 import java.util.TreeMap;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -14,8 +15,14 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 
 import com.akash.patienthealthinsights.service.PatientNotFoundException;
 
-@RestControllerAdvice(assignableTypes = PatientController.class)
+@RestControllerAdvice(assignableTypes = { PatientController.class, FollowUpController.class })
 public class PatientErrorHandler {
+
+	@ExceptionHandler(DataIntegrityViolationException.class)
+	public ProblemDetail recordConflict() {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
+				"The requested change conflicts with existing records.");
+	}
 
 	@ExceptionHandler(HttpMediaTypeNotSupportedException.class)
 	public ProblemDetail unsupportedContentType() {
@@ -44,7 +51,9 @@ public class PatientErrorHandler {
 		for (var error : exception.getFieldErrors()) {
 			errors.putIfAbsent(error.getField(), error.getDefaultMessage());
 		}
-		var problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Patient validation failed.");
+		String detail = exception.getParameter().getContainingClass() == FollowUpController.class
+				? "Follow-up validation failed." : "Patient validation failed.";
+		var problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, detail);
 		problem.setProperty("errors", errors);
 		return problem;
 	}

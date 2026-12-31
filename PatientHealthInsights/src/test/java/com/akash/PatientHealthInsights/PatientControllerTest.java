@@ -1,6 +1,7 @@
 package com.akash.PatientHealthInsights;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -12,7 +13,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.util.Optional;
+
 import org.junit.jupiter.api.Test;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -90,6 +94,16 @@ class PatientControllerTest {
 				.andExpect(jsonPath("$.status").value(400))
 				.andExpect(jsonPath("$.detail").value("Patient ID must be an integer."));
 		verifyNoInteractions(repository);
+	}
+
+	@Test
+	void deletingPatientWithLinkedRecordsReturnsConflict() throws Exception {
+		var patient = new Patient();
+		when(repository.findById(42)).thenReturn(Optional.of(patient));
+		doThrow(new DataIntegrityViolationException("foreign key")).when(repository).delete(patient);
+		mvc.perform(delete("/api/patients/42"))
+				.andExpect(status().isConflict())
+				.andExpect(jsonPath("$.status").value(409));
 	}
 
 	@Test
