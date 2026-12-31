@@ -1,6 +1,7 @@
 package com.akash.PatientHealthInsights;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.time.LocalDate;
 
@@ -12,6 +13,17 @@ import com.akash.patienthealthinsights.model.FollowUp;
 import jakarta.validation.Validation;
 
 class FollowUpValidationTest {
+
+	@Test
+	void trimsFollowUpTextAndTreatsBlankNotesAsAbsent() {
+		var request = new CreateFollowUpRequest();
+		request.setPurpose("  Review results  ");
+		request.setNotes("  First line\nSecond line  ");
+		assertEquals("Review results", request.getPurpose());
+		assertEquals("First line\nSecond line", request.getNotes());
+		request.setNotes("  ");
+		assertNull(request.getNotes());
+	}
 
 	@Test
 	void purposeHasSameLimitsOnRequestsAndEntities() {

@@ -29,4 +29,12 @@ public class CreateFollowUpRequest {
 	private String purpose;
 
 	private String notes;
+
+	public void setPurpose(String purpose) {
+		this.purpose = purpose == null ? null : purpose.strip();
+	}
+
+	public void setNotes(String notes) {
+		this.notes = notes == null || notes.isBlank() ? null : notes.strip();
+	}
 }
